@@ -74,7 +74,7 @@ jobs:
       - name: Cash-flow regression tests with coverage
         run: |
           mkdir -p "$RUNNER_TEMP/zeter-coverage"
-          npm --ignore-scripts exec --yes --package=c8@12.0.0 -- c8 --all --include "js/cashflow.js" \
+          npm --ignore-scripts exec --yes --package=c8@12.0.0 -- c8 --all --include "js/**/*.js" \
             --reporter json-summary --reporter text-summary --report-dir "$RUNNER_TEMP/zeter-coverage" --temp-directory "$RUNNER_TEMP/zeter-v8" \
             node --test --test-concurrency=1 --test-reporter=spec --test-reporter-destination=stdout \
             --test-reporter=junit --test-reporter-destination="$RUNNER_TEMP/zeter-coverage/junit.xml" \
